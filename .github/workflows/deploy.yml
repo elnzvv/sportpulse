@@ -17,8 +17,8 @@ jobs:
           passphrase: ${{ secrets.SSH_PASSPHRASE }}
           script: |
             set -e 
-            APP_DIR="/root/teche-ai-deployment"
-            REPO_URL="https://github.com/eljanabdullazada/teche-ai-deployment.git"
+            APP_DIR="/root/sportpulse"
+            REPO_URL="https://github.com/elnzvv/sportpulse.git"
             
             if [ ! -d "$APP_DIR/.git" ]; then
               git clone "$REPO_URL" "$APP_DIR"
