@@ -1,3 +1,4 @@
+import time
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams
 from sentence_transformers import SentenceTransformer
@@ -8,6 +9,21 @@ COLLECTION_NAME = "sportpulse_news"
 
 
 embedding_model = SentenceTransformer('all-MiniLM-L6-v2')
+
+def get_qdrant_client(retries: int = 10, delay: int = 3) -> QdrantClient:
+    for attempt in range(1, retries + 1):
+        try:
+            client = QdrantClient(host="qdrant", port=6333)
+            client.get_collections()
+            print(f"Qdrant-a qoşuldu (cəhd {attempt})")
+            return client
+        except Exception as e:
+            print(f"Qdrant-a qoşulma cəhdi {attempt}/{retries} uğursuz oldu: {e}")
+            if attempt == retries:
+                raise
+            time.sleep(delay)
+
+qdrant_client = get_qdrant_client()
 
 
 def init_collection():
